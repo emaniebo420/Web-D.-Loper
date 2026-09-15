@@ -4,6 +4,9 @@ React + Vite + Tailwind CSS. Clean single-page portfolio, all content
 driven from `src/data.jsx` so you can update projects/skills without touching
 component code.
 
+
+https://web-d-loper.vercel.app/
+
 ## Project structure
 
 ```
