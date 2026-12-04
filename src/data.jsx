@@ -15,11 +15,11 @@ export const profile = {
 
 export const projects = [
   {
-    name: 'Cybersecurity Checkup',
-    url: 'https://emaniebo420.github.io/cybersecurity-checkup/',
+    name: 'ronmarinas.com',
+    url: 'https://ronmarinas.com',
     status: 'live',
-    desc: 'A web app that scores personal cybersecurity habits across passwords, MFA, and phishing awareness, with live password and email breach checks powered by free public APIs.',
-    stack: ['HTML/CSS/JS', 'GitHub Pages'],
+    desc: 'Portfolio site for painter Ron Mariñas — full-bleed home, gallery, about and contact pages, with a working inquiry form and Instagram DM link.',
+    stack: ['React', 'Vite', 'Tailwind', 'Vercel'],
   },
   {
     name: 'OutageRadar',
