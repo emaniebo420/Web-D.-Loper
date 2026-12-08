@@ -10,11 +10,11 @@ export default function Contact() {
     <section id="contact" className="max-w-[1040px] mx-auto px-6 sm:px-8 py-24 text-center">
       <Reveal>
         <div className="flex justify-center">
-          <SectionTitle>Let's build something</SectionTitle>
+          <SectionTitle>Have a project in mind?</SectionTitle>
         </div>
         <p className="text-textMid max-w-[46ch] mx-auto mb-8">
-          Open for freelance web development work and always up for a conversation
-          about security.
+          Send a few lines: what it's for, when you need it, and a rough budget.
+          I'll come back with a plan and a quote.
         </p>
 
         {email?.href && (

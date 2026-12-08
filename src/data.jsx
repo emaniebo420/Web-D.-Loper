@@ -3,14 +3,14 @@ import React from 'react'
 export const profile = {
   name: 'Eussef Maniebo',
   tabName: 'eussef-maniebo',
-  role: 'Web Developer / Network & Cybersecurity',
+  role: 'Web D. Loper',
   location: 'Earth',
   status: 'Open for freelance work',
   track: 'eJPT → OSCP',
   headline: (
-    <>I build web products, then learn how to <span className="text-accent">break</span> them.</>
+    <>Your website, <span className="text-accent">built right</span>.</>
   ),
-  bio: `BSIT graduate, Network & Cybersecurity, MMDC. I ship production React/Next.js applications through my freelance practice, Web D. Loper, and study offensive security in parallel — because building and attacking the same systems makes me better at both.`,
+  bio: `I'm Eussef, a web developer. Through Web D. Loper I build clean, fast websites for businesses, creatives and anyone who needs one, and keep them easy to run after launch.`,
 }
 
 export const projects = [
