@@ -10,11 +10,11 @@ export default function Contact() {
     <section id="contact" className="max-w-[1040px] mx-auto px-6 sm:px-8 py-24 text-center">
       <Reveal>
         <div className="flex justify-center">
-          <SectionTitle>Have a project in mind?</SectionTitle>
+          <SectionTitle>Contact</SectionTitle>
         </div>
         <p className="text-textMid max-w-[46ch] mx-auto mb-8">
-          Send a few lines: what it's for, when you need it, and a rough budget.
-          I'll come back with a plan and a quote.
+          Send the purpose of the project, the deadline and a budget range.
+          I will reply with a plan and a quote.
         </p>
 
         {email?.href && (

@@ -8,9 +8,9 @@ export const profile = {
   status: 'Open for freelance work',
   track: 'eJPT → OSCP',
   headline: (
-    <>Your website, <span className="text-accent">built right</span>.</>
+    <>Web developer and <span className="text-accent">security student</span>.</>
   ),
-  bio: `I'm Eussef, a web developer. Through Web D. Loper I build clean, fast websites for businesses, creatives and anyone who needs one, and keep them easy to run after launch.`,
+  bio: `I am a web developer. Through Web D. Loper I build websites for businesses and creative professionals and maintain them after launch.`,
 }
 
 export const projects = [
@@ -18,42 +18,42 @@ export const projects = [
     name: 'ronmarinas.com',
     url: 'https://ronmarinas.com',
     status: 'live',
-    desc: 'Portfolio site for painter Ron Mariñas — full-bleed home, gallery, about and contact pages, with a working inquiry form and Instagram DM link.',
+    desc: 'Portfolio website for painter Ron Mariñas. It has home, gallery, about and contact pages, an inquiry form and an Instagram message link.',
     stack: ['React', 'Vite', 'Tailwind', 'Vercel'],
   },
   {
     name: 'OutageRadar',
     url: 'https://outageradar-dashboard.vercel.app',
     status: 'live',
-    desc: 'Live status dashboard for third-party vendor dependencies — polls services like Cloudflare, GitHub, Slack, Stripe, and Vercel every 5 minutes and surfaces degraded/down services at a glance.',
+    desc: 'Status dashboard for third-party vendor services. It checks Cloudflare, GitHub, Slack, Stripe and Vercel every 5 minutes and lists services that are degraded or down.',
     stack: ['React', 'Vite', 'Tailwind'],
   },
   {
     name: 'PediChart',
     url: 'https://pedichart.vercel.app',
     status: 'live',
-    desc: 'Offline-first patient records system built for a pediatric clinic — a local sync queue, duplicate detection, and CSV export keep it usable with zero connectivity.',
+    desc: 'Patient records system for a pediatric clinic that works offline. It has a local sync queue, duplicate detection and CSV export.',
     stack: ['React', 'Supabase', 'PWA'],
   },
   {
     name: 'isabelmonserrat.com',
     url: 'https://isabelmonserrat.com',
     status: 'live',
-    desc: 'Portfolio site for painter/sculptor Isabel Monserrat — full exhibition archive, SEO indexing, and image optimization built to gallery-site standards.',
+    desc: 'Portfolio website for painter and sculptor Isabel Monserrat. It includes an exhibition archive, search engine optimization and image optimization.',
     stack: ['Next.js', 'Tailwind', 'Vercel'],
   },
   {
     name: 'Mushroom Snacks POS',
     url: null,
     status: 'dev',
-    desc: 'Point-of-sale system for a king oyster mushroom snack venture, built for retail placement in Tagaytay.',
+    desc: 'Point-of-sale system for a king oyster mushroom snack business, intended for retail sale in Tagaytay.',
     stack: ['React', 'Inventory / Orders'],
   },
   {
     name: 'TruSolar',
     url: 'https://emaniebo420.github.io/tru-solar/',
     status: 'dev',
-    desc: 'Marketing site for a solar installer with a multi-step calculator that estimates system size and savings from household usage.',
+    desc: 'Website for a solar installer, with a multi-step calculator that estimates system size and savings from household electricity use.',
     stack: ['HTML/CSS/JS', 'GitHub Pages'],
   },
 ]
@@ -69,16 +69,16 @@ export const skills = {
   Security: [
     'Kali Linux lab environments',
     'Web app testing (SQLi, XSS, auth flaws)',
-    'HackTheBox — Starting Point track',
+    'HackTheBox: Starting Point track',
     'Wireless network analysis',
     'Windows Server administration',
   ],
 }
 
 export const certTrack = [
-  { name: 'HackTheBox — Starting Point', state: 'in progress', done: true },
+  { name: 'HackTheBox: Starting Point', state: 'in progress', done: true },
   { name: 'eJPT', state: 'current target', done: true },
-  { name: 'OSCP', state: 'goal — before 2028', done: false },
+  { name: 'OSCP', state: 'goal: before 2028', done: false },
 ]
 
 export const contact = [
