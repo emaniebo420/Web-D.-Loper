@@ -3,9 +3,9 @@ import CodeRain from './CodeRain.jsx'
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-pine text-white">
+    <section aria-labelledby="hero-title" className="relative isolate bg-pine text-white">
       <CodeRain />
-      <div className="wrap relative pb-16 pt-10 sm:pb-24 sm:pt-20">
+      <div className="wrap pb-16 pt-10 sm:pb-24 sm:pt-20">
         <h1 id="hero-title" className="display max-w-[17ch] text-[clamp(2.25rem,8vw,4.5rem)] leading-[1.05]">
           {profile.headline}
         </h1>

@@ -1,8 +1,10 @@
 import { certTrack, skills } from '../data.jsx'
+import CodeRain from './CodeRain.jsx'
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="bg-mist">
+    <section id="skills" aria-labelledby="skills-title" className="relative isolate bg-mist">
+      <CodeRain tone="light" />
       <div className="wrap py-16 sm:py-24">
         <h2 id="skills-title" className="display section-title">
           Skills

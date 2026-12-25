@@ -4,8 +4,16 @@ const CHARS = '01アイウエオカキクケコサシスセソ{}[]<>/=+-;'
 const FONT_SIZE = 15
 const FRAME_MS = 90
 
-/** Decorative falling characters that fill the nearest positioned parent. */
-export default function CodeRain() {
+// Low opacity keeps the text above the characters at 4.5:1 contrast or better.
+const TONES = {
+  // Pine sections.
+  dark: 'text-[#6fd3bc] opacity-[0.18]',
+  // White, grey and near-black sections: pine characters in light mode, mint in dark mode.
+  light: 'text-link opacity-[0.14]',
+}
+
+/** Decorative falling characters behind a section. The parent needs `relative isolate`. */
+export default function CodeRain({ tone = 'dark' }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -41,7 +49,7 @@ export default function CodeRain() {
       context.fillRect(0, 0, width, height)
 
       context.globalCompositeOperation = 'source-over'
-      context.fillStyle = '#6fd3bc'
+      context.fillStyle = getComputedStyle(canvas).color
       context.font = `${FONT_SIZE}px monospace`
       drops.forEach((row, i) => {
         const char = CHARS[Math.floor(Math.random() * CHARS.length)]
@@ -68,6 +76,11 @@ export default function CodeRain() {
     }
   }, [])
 
-  // The low opacity keeps the text above it readable (at least 4.5:1 contrast).
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]" />
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className={`code-rain pointer-events-none absolute inset-0 -z-10 h-full w-full ${TONES[tone]}`}
+    />
+  )
 }

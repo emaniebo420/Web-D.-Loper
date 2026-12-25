@@ -1,4 +1,5 @@
 import { projects } from '../data.jsx'
+import CodeRain from './CodeRain.jsx'
 
 const statusLabel = {
   live: 'Live',
@@ -36,7 +37,8 @@ function Project({ name, url, status, desc, stack }) {
 
 export default function Work() {
   return (
-    <section id="work" aria-labelledby="work-title">
+    <section id="work" aria-labelledby="work-title" className="relative isolate">
+      <CodeRain tone="light" />
       <div className="wrap py-16 sm:py-24">
         <h2 id="work-title" className="display section-title">
           Work

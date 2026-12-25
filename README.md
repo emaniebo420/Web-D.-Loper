@@ -31,7 +31,8 @@ portfolio-project/
     └── components/
         ├── Nav.jsx
         ├── Hero.jsx
-        ├── CodeRain.jsx  falling characters behind the top section
+        ├── CodeRain.jsx  falling characters behind each section
+        ├── RainToggle.jsx  button that stops the animation
         ├── Work.jsx
         ├── Skills.jsx    skills and certification path
         └── Contact.jsx

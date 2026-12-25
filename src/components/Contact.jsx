@@ -1,8 +1,10 @@
 import { contact } from '../data.jsx'
+import CodeRain from './CodeRain.jsx'
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-pine text-white">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate bg-pine text-white">
+      <CodeRain />
       <div className="wrap py-16 sm:py-24">
         <h2 id="contact-title" className="display section-title">
           Contact

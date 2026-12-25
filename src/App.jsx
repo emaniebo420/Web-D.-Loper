@@ -1,5 +1,7 @@
 import { profile } from './data.jsx'
 import Nav from './components/Nav.jsx'
+import CodeRain from './components/CodeRain.jsx'
+import RainToggle from './components/RainToggle.jsx'
 import Hero from './components/Hero.jsx'
 import Work from './components/Work.jsx'
 import Skills from './components/Skills.jsx'
@@ -12,6 +14,7 @@ export default function App() {
         Skip to content
       </a>
       <Nav />
+      <RainToggle />
 
       <main id="main">
         <Hero />
@@ -20,7 +23,8 @@ export default function App() {
         <Contact />
       </main>
 
-      <footer className="bg-pine text-onpine">
+      <footer className="relative isolate bg-pine text-onpine">
+        <CodeRain />
         {/* The year is fixed at build time, so a later year must not count as a hydration error. */}
         <div className="wrap">
           <p className="border-t border-white/20 py-6 text-sm" suppressHydrationWarning>
