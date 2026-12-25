@@ -1,8 +1,8 @@
 # Web D. Loper
 
-React + Vite + Tailwind CSS. Clean single-page portfolio, all content
-driven from `src/data.jsx` so you can update projects/skills without touching
-component code.
+React + Vite + Tailwind CSS. Single-page portfolio with all content in
+`src/data.jsx`, so projects and skills can be updated without touching
+component code. `npm run build` also pre-renders the page to static HTML.
 
 
 https://web-d-loper.vercel.app/
@@ -17,19 +17,23 @@ portfolio-project/
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   └── og.png            image shown when the link is shared
+├── scripts/
+│   └── prerender.mjs     writes the rendered page into dist/index.html
 └── src/
-    ├── main.jsx          entry point
+    ├── main.jsx          browser entry point
+    ├── entry-server.jsx  build-time rendering entry point
     ├── App.jsx           page layout, assembles all sections
     ├── data.jsx           ← EDIT THIS to update your content
-    ├── index.css
+    ├── index.css         colors (light and dark) and shared styles
     └── components/
         ├── Nav.jsx
         ├── Hero.jsx
-        ├── SectionTitle.jsx
+        ├── CodeRain.jsx  falling characters behind the top section
         ├── Work.jsx
-        ├── Skills.jsx
-        ├── SecurityTrack.jsx
+        ├── Skills.jsx    skills and certification path
         └── Contact.jsx
 ```
 

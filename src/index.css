@@ -2,63 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: light dark;
+  --pine: #0e4d40;
+  --on-pine: #c4dad4;
+  --paper: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #555d5a;
+  --mist: #f1f5f4;
+  --rule: #d9dedc;
+  --link: #0e4d40;
 }
 
-body {
-  background-color: #0b0f14;
-  color: #e7ebf0;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131615;
+    --ink: #e9edeb;
+    --muted: #a3ada9;
+    --mist: #191d1c;
+    --rule: #2a302e;
+    --link: #6fd3bc;
+  }
 }
 
-::selection {
-  background-color: rgba(108, 116, 240, 0.35);
-  color: #e7ebf0;
-}
-
-:focus-visible {
-  outline: 2px solid #6c74f0;
-  outline-offset: 2px;
-}
-
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform: translateY(-120%);
-  background: #6c74f0;
-  color: #0b0f14;
-  padding: 0.75rem 1.25rem;
-  border-radius: 0 0 0.5rem 0;
-  z-index: 50;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: transform 0.15s ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header. */
+    scroll-padding-top: 4rem;
   }
 
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    @apply font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1080px] px-5 sm:px-8;
+  }
+
+  /* Headings use the wide cut of the same typeface as the body text. */
+  .display {
+    font-stretch: 118%;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  .button {
+    @apply inline-block rounded bg-white px-6 py-3 font-semibold text-pine hover:bg-onpine;
+  }
+
+  /* The button sits on pine, so its focus ring has to be light. */
+  .button:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .skip-link {
+    @apply absolute left-0 top-0 z-50 -translate-y-full bg-white px-5 py-3 text-sm font-semibold text-pine focus:translate-y-0;
   }
 }

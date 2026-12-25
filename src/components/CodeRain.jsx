@@ -1,79 +1,73 @@
 import { useEffect, useRef } from 'react'
 
 const CHARS = '01アイウエオカキクケコサシスセソ{}[]<>/=+-;'
+const FONT_SIZE = 15
+const FRAME_MS = 90
 
+/** Decorative falling characters that fill the nearest positioned parent. */
 export default function CodeRain() {
   const canvasRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const ctx = canvas.getContext('2d')
-    let animationId
+    const context = canvas?.getContext('2d')
+    if (!context || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    let columns = []
-    const fontSize = 15
-    let lastWidth = 0
+    let width = 0
+    let height = 0
+    let drops = []
+    let frame = 0
+    let lastDraw = 0
 
-    function resize() {
-      const newWidth = window.innerWidth
-      const newHeight = window.innerHeight
+    const resize = () => {
+      const scale = Math.min(window.devicePixelRatio || 1, 2)
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = width * scale
+      canvas.height = height * scale
+      context.setTransform(scale, 0, 0, scale, 0, 0)
+      const rows = height / FONT_SIZE
+      drops = Array.from({ length: Math.ceil(width / FONT_SIZE) }, (_, i) => drops[i] ?? Math.floor(Math.random() * rows))
+    }
 
-      canvas.width = newWidth
-      canvas.height = newHeight
+    const draw = (time) => {
+      frame = requestAnimationFrame(draw)
+      if (time - lastDraw < FRAME_MS) return
+      lastDraw = time
 
-      if (newWidth !== lastWidth) {
-        const columnCount = Math.floor(newWidth / fontSize)
-        const oldColumns = columns
-        columns = new Array(columnCount).fill(0).map((_, i) => oldColumns[i] ?? Math.random() * -100)
-        lastWidth = newWidth
-      }
+      // Fade earlier characters toward transparent so the section color stays unchanged.
+      context.globalCompositeOperation = 'destination-out'
+      context.fillStyle = 'rgba(0, 0, 0, 0.14)'
+      context.fillRect(0, 0, width, height)
+
+      context.globalCompositeOperation = 'source-over'
+      context.fillStyle = '#6fd3bc'
+      context.font = `${FONT_SIZE}px monospace`
+      drops.forEach((row, i) => {
+        const char = CHARS[Math.floor(Math.random() * CHARS.length)]
+        context.fillText(char, i * FONT_SIZE, row * FONT_SIZE)
+        drops[i] = row * FONT_SIZE > height && Math.random() > 0.97 ? 0 : row + 1
+      })
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    const resizeObserver = new ResizeObserver(resize)
+    resizeObserver.observe(canvas)
 
-    let lastTime = 0
-    const frameDelay = 90
-
-    function draw(time) {
-      animationId = requestAnimationFrame(draw)
-      if (time - lastTime < frameDelay) return
-      lastTime = time
-
-      ctx.fillStyle = 'rgba(11, 13, 14, 0.15)'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-
-      ctx.fillStyle = 'rgba(100, 220, 160, 0.35)'
-      ctx.font = `${fontSize}px monospace`
-
-      for (let i = 0; i < columns.length; i++) {
-        const char = CHARS[Math.floor(Math.random() * CHARS.length)]
-        const x = i * fontSize
-        const y = columns[i] * fontSize
-
-        ctx.fillText(char, x, y)
-
-        if (y > canvas.height && Math.random() > 0.98) {
-          columns[i] = 0
-        } else {
-          columns[i] += 1
-        }
-      }
-    }
-
-    animationId = requestAnimationFrame(draw)
+    // Animate only while the section is on screen, to save battery on phones.
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame)
+      if (entry.isIntersecting) frame = requestAnimationFrame(draw)
+    })
+    visibilityObserver.observe(canvas)
 
     return () => {
-      cancelAnimationFrame(animationId)
-      window.removeEventListener('resize', resize)
+      cancelAnimationFrame(frame)
+      resizeObserver.disconnect()
+      visibilityObserver.disconnect()
     }
   }, [])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="fixed inset-0 z-0 opacity-[0.22] pointer-events-none"
-    />
-  )
+  // The low opacity keeps the text above it readable (at least 4.5:1 contrast).
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]" />
 }

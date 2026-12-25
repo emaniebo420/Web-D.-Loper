@@ -1,18 +1,14 @@
-import React from 'react'
+// All page content lives here. Edit this file to change the text on the site.
 
 export const profile = {
   name: 'Eussef Maniebo',
-  tabName: 'eussef-maniebo',
-  role: 'Web D. Loper',
-  location: 'Earth',
+  business: 'Web D. Loper',
   status: 'Open for freelance work',
-  track: 'eJPT → OSCP',
-  headline: (
-    <>Web developer and <span className="text-accent">security student</span>.</>
-  ),
-  bio: `I am a web developer. Through Web D. Loper I build websites for businesses and creative professionals and maintain them after launch.`,
+  headline: 'Websites for businesses and creative professionals',
+  bio: 'I am Eussef Maniebo, a web developer and a network and cybersecurity student. I work under the name Web D. Loper and maintain the websites I build after launch.',
 }
 
+// status: 'live' or 'dev'. url: null when there is nothing public to visit.
 export const projects = [
   {
     name: 'ronmarinas.com',
@@ -22,11 +18,11 @@ export const projects = [
     stack: ['React', 'Vite', 'Tailwind', 'Vercel'],
   },
   {
-    name: 'OutageRadar',
-    url: 'https://outageradar-dashboard.vercel.app',
+    name: 'isabelmonserrat.com',
+    url: 'https://isabelmonserrat.com',
     status: 'live',
-    desc: 'Status dashboard for third-party vendor services. It checks Cloudflare, GitHub, Slack, Stripe and Vercel every 5 minutes and lists services that are degraded or down.',
-    stack: ['React', 'Vite', 'Tailwind'],
+    desc: 'Portfolio website for painter and sculptor Isabel Monserrat. It includes an exhibition archive, search engine optimization and image optimization.',
+    stack: ['Next.js', 'Tailwind', 'Vercel'],
   },
   {
     name: 'PediChart',
@@ -36,18 +32,11 @@ export const projects = [
     stack: ['React', 'Supabase', 'PWA'],
   },
   {
-    name: 'isabelmonserrat.com',
-    url: 'https://isabelmonserrat.com',
+    name: 'OutageRadar',
+    url: 'https://outageradar-dashboard.vercel.app',
     status: 'live',
-    desc: 'Portfolio website for painter and sculptor Isabel Monserrat. It includes an exhibition archive, search engine optimization and image optimization.',
-    stack: ['Next.js', 'Tailwind', 'Vercel'],
-  },
-  {
-    name: 'Mushroom Snacks POS',
-    url: null,
-    status: 'dev',
-    desc: 'Point-of-sale system for a king oyster mushroom snack business, intended for retail sale in Tagaytay.',
-    stack: ['React', 'Inventory / Orders'],
+    desc: 'Status dashboard for third-party vendor services. It checks Cloudflare, GitHub, Slack, Stripe and Vercel every 5 minutes and lists services that are degraded or down.',
+    stack: ['React', 'Vite', 'Tailwind'],
   },
   {
     name: 'TruSolar',
@@ -55,6 +44,13 @@ export const projects = [
     status: 'dev',
     desc: 'Website for a solar installer, with a multi-step calculator that estimates system size and savings from household electricity use.',
     stack: ['HTML/CSS/JS', 'GitHub Pages'],
+  },
+  {
+    name: 'Mushroom Snacks POS',
+    url: null,
+    status: 'dev',
+    desc: 'Point-of-sale system for a king oyster mushroom snack business, intended for retail sale in Tagaytay.',
+    stack: ['React', 'Inventory / Orders'],
   },
 ]
 
@@ -76,13 +72,12 @@ export const skills = {
 }
 
 export const certTrack = [
-  { name: 'HackTheBox: Starting Point', state: 'in progress', done: true },
-  { name: 'eJPT', state: 'current target', done: true },
-  { name: 'OSCP', state: 'goal: before 2028', done: false },
+  { name: 'HackTheBox: Starting Point', state: 'In progress' },
+  { name: 'eJPT', state: 'Current target' },
+  { name: 'OSCP', state: 'Goal: before 2028' },
 ]
 
-export const contact = [
-  { label: 'EMAIL', value: 'eussef.maniebo@gmail.com', href: 'mailto:eussef.maniebo@gmail.com' },
-  { label: 'BUSINESS', value: 'Web D. Loper', href: null },
-  { label: 'GITHUB', value: 'github.com/emaniebo420', href: 'https://github.com/emaniebo420' },
-]
+export const contact = {
+  email: 'eussef.maniebo@gmail.com',
+  github: { label: 'github.com/emaniebo420', href: 'https://github.com/emaniebo420' },
+}

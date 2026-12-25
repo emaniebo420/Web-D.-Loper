@@ -1,51 +1,29 @@
 import { contact } from '../data.jsx'
-import SectionTitle from './SectionTitle.jsx'
-import Reveal from './Reveal.jsx'
 
 export default function Contact() {
-  const email = contact.find((row) => row.label === 'EMAIL')
-  const other = contact.filter((row) => row.label !== 'EMAIL')
-
   return (
-    <section id="contact" className="max-w-[1040px] mx-auto px-6 sm:px-8 py-24 text-center">
-      <Reveal>
-        <div className="flex justify-center">
-          <SectionTitle>Contact</SectionTitle>
-        </div>
-        <p className="text-textMid max-w-[46ch] mx-auto mb-8">
-          Send the purpose of the project, the deadline and a budget range.
-          I will reply with a plan and a quote.
+    <section id="contact" aria-labelledby="contact-title" className="bg-pine text-white">
+      <div className="wrap py-16 sm:py-24">
+        <h2 id="contact-title" className="display section-title">
+          Contact
+        </h2>
+        <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-onpine">
+          Send the purpose of the project, the deadline and a budget range. I will reply with a plan and a quote.
         </p>
 
-        {email?.href && (
-          <a
-            href={email.href}
-            className="inline-block px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accentDim transition-colors mb-6"
-          >
-            {email.value}
-          </a>
-        )}
+        <a
+          href={`mailto:${contact.email}`}
+          className="display mt-8 inline-block max-w-full break-words py-1 text-[clamp(1.125rem,5vw,2.25rem)] underline decoration-2 underline-offset-8"
+        >
+          {contact.email}
+        </a>
 
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-          {other.map((row) =>
-            row.href ? (
-              <a
-                key={row.label}
-                href={row.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-textMid hover:text-accent underline decoration-lineSoft underline-offset-4 transition-colors"
-              >
-                {row.value}
-              </a>
-            ) : (
-              <span key={row.label} className="text-textDim">
-                {row.value}
-              </span>
-            )
-          )}
-        </div>
-      </Reveal>
+        <p className="mt-6">
+          <a href={contact.github.href} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-onpine underline underline-offset-4">
+            {contact.github.label}
+          </a>
+        </p>
+      </div>
     </section>
   )
 }

@@ -1,57 +1,51 @@
 import { projects } from '../data.jsx'
-import SectionTitle from './SectionTitle.jsx'
-import Reveal from './Reveal.jsx'
-
-const statusDot = {
-  live: 'bg-success',
-  dev: 'bg-amber',
-}
 
 const statusLabel = {
   live: 'Live',
   dev: 'In development',
 }
 
+const toAddress = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+function Project({ name, url, status, desc, stack }) {
+  const address = url ? toAddress(url) : null
+
+  return (
+    <li className="grid gap-x-10 gap-y-3 border-b border-rule py-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="min-w-0">
+        <h3 className="display break-words text-2xl">
+          {url ? (
+            <a href={url} target="_blank" rel="noopener noreferrer" className="text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        {address && address !== name && <p className="mt-1 break-words text-sm text-muted">{address}</p>}
+        <p className="mt-2 text-sm font-semibold">{statusLabel[status]}</p>
+      </div>
+
+      <div className="min-w-0">
+        <p className="max-w-[62ch] leading-relaxed">{desc}</p>
+        <p className="mt-3 text-sm text-muted">{stack.join(', ')}</p>
+      </div>
+    </li>
+  )
+}
+
 export default function Work() {
   return (
-    <section id="work" className="bg-surface border-y border-lineSoft">
-      <div className="max-w-[1040px] mx-auto px-6 sm:px-8 py-20">
-        <Reveal>
-          <SectionTitle>Selected Work</SectionTitle>
-        </Reveal>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {projects.map((p, i) => (
-            <Reveal key={p.name} className={i >= 2 ? 'delay-100' : ''}>
-              <div className="h-full bg-panel border border-line rounded-lg p-6 hover:border-accent transition-colors flex flex-col">
-                <div className="flex items-start justify-between gap-3 mb-2.5">
-                  <h3 className="text-base font-bold text-text">
-                    {p.url ? (
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border-none hover:text-accent transition-colors"
-                      >
-                        {p.name}
-                      </a>
-                    ) : (
-                      p.name
-                    )}
-                  </h3>
-                  <span className="flex items-center gap-1.5 font-mono text-[11px] text-textDim whitespace-nowrap shrink-0 mt-1">
-                    <span className={`w-1.5 h-1.5 rounded-full ${statusDot[p.status]}`} />
-                    {statusLabel[p.status]}
-                  </span>
-                </div>
-                <p className="text-sm text-textMid leading-relaxed mb-4">{p.desc}</p>
-                <div className="font-mono text-[11px] text-textDim mt-auto">
-                  {p.stack.join('  ·  ')}
-                </div>
-              </div>
-            </Reveal>
+    <section id="work" aria-labelledby="work-title">
+      <div className="wrap py-16 sm:py-24">
+        <h2 id="work-title" className="display section-title">
+          Work
+        </h2>
+        <ul className="mt-8 border-t border-rule">
+          {projects.map((project) => (
+            <Project key={project.name} {...project} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
