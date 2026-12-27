@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { profile } from './data.jsx'
 import Nav from './components/Nav.jsx'
 import CodeRain from './components/CodeRain.jsx'
@@ -36,6 +37,7 @@ export default function App() {
           </p>
         </div>
       </footer>
+      <Analytics />
     </>
   )
 }
