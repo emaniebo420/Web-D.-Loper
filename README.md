@@ -17,7 +17,8 @@ portfolio-project/
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── public/
-│   ├── favicon.svg
+│   ├── favicon.svg       browser tab icon
+│   ├── favicon.ico       same icon for browsers without SVG support
 │   ├── apple-touch-icon.png
 │   ├── og.png            image shown when the link is shared
 │   └── music.mp3         "Ethnic Tribal Jungle Music" by FreeMusicForVideo (Pixabay Content License)
