@@ -32,7 +32,7 @@ portfolio-project/
     └── components/
         ├── Nav.jsx
         ├── Hero.jsx
-        ├── CodeRain.jsx  falling characters behind each section
+        ├── CodeRain.jsx  falling characters, continuous across all sections
         ├── RainToggle.jsx  button that stops the animation
         ├── MusicToggle.jsx button that plays public/music.mp3
         ├── Work.jsx
