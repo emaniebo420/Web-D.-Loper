@@ -76,6 +76,11 @@
     outline-color: #ffffff;
   }
 
+  /* The floating music and animation buttons. */
+  .control {
+    @apply rounded border border-rule bg-paper px-3 py-1.5 text-xs text-ink;
+  }
+
   .skip-link {
     @apply absolute left-0 top-0 z-50 -translate-y-full bg-white px-5 py-3 text-sm font-semibold text-pine focus:translate-y-0;
   }

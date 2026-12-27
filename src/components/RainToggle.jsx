@@ -35,7 +35,7 @@ export default function RainToggle() {
     <button
       type="button"
       onClick={() => setRunning(!running)}
-      className="fixed bottom-3 right-3 z-30 rounded border border-rule bg-paper px-3 py-1.5 text-xs text-ink"
+      className="control"
     >
       {running ? 'Stop animation' : 'Start animation'}
     </button>

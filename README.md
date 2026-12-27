@@ -19,7 +19,8 @@ portfolio-project/
 ├── public/
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
-│   └── og.png            image shown when the link is shared
+│   ├── og.png            image shown when the link is shared
+│   └── music.mp3         "Ethnic Tribal Jungle Music" by FreeMusicForVideo (Pixabay Content License)
 ├── scripts/
 │   └── prerender.mjs     writes the rendered page into dist/index.html
 └── src/
@@ -33,6 +34,7 @@ portfolio-project/
         ├── Hero.jsx
         ├── CodeRain.jsx  falling characters behind each section
         ├── RainToggle.jsx  button that stops the animation
+        ├── MusicToggle.jsx button that plays public/music.mp3
         ├── Work.jsx
         ├── Skills.jsx    skills and certification path
         └── Contact.jsx
