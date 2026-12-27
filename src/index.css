@@ -90,3 +90,42 @@
 .rain-off .code-rain {
   display: none;
 }
+
+/* The animation button's label jolts, tears and splits into two colors in short bursts. */
+.glitch {
+  display: inline-block;
+  animation: glitch 2.4s steps(1, end) infinite;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translateX(-2px) skewX(-14deg);
+    text-shadow: 2px 0 #ff3b6b, -2px 0 var(--link);
+  }
+  3% {
+    transform: translateX(4px);
+    clip-path: inset(0 0 52% 0);
+    text-shadow: -3px 0 #ff3b6b, 3px 0 var(--link);
+  }
+  6% {
+    transform: translateX(-4px) skewX(10deg);
+    clip-path: inset(48% 0 0 0);
+    text-shadow: 3px 0 #ff3b6b, -3px 0 var(--link);
+  }
+  9% {
+    transform: translateX(3px);
+    clip-path: inset(28% 0 30% 0);
+    text-shadow: 4px 0 var(--link);
+  }
+  12% {
+    transform: translateX(-1px);
+    clip-path: none;
+    text-shadow: -2px 0 #ff3b6b, 2px 0 var(--link);
+  }
+  15%,
+  100% {
+    transform: none;
+    clip-path: none;
+    text-shadow: none;
+  }
+}

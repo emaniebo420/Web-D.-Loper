@@ -37,7 +37,7 @@ export default function RainToggle() {
       onClick={() => setRunning(!running)}
       className="control"
     >
-      {running ? 'Stop animation' : 'Start animation'}
+      <span className="glitch">{running ? 'Stop animation' : 'Start animation'}</span>
     </button>
   )
 }

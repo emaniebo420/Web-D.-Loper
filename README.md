@@ -33,8 +33,8 @@ portfolio-project/
         ├── Nav.jsx
         ├── Hero.jsx
         ├── CodeRain.jsx  falling characters, continuous across all sections
-        ├── RainToggle.jsx  button that stops the animation
-        ├── MusicToggle.jsx button that plays public/music.mp3
+        ├── RainToggle.jsx  button that stops the animation, with a glitch effect
+        ├── MusicToggle.jsx button that plays public/music.mp3 and jumps on its drum hits
         ├── Work.jsx
         ├── Skills.jsx    skills and certification path
         └── Contact.jsx
