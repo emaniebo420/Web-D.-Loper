@@ -63,9 +63,8 @@ export const skills = {
     'Offline-first / PWA architecture',
   ],
   Security: [
-    'Kali Linux lab environments',
+    'Kali Linux and Parrot OS lab environments',
     'Web app testing (SQLi, XSS, auth flaws)',
-    'HackTheBox: Starting Point track',
     'Wireless network analysis',
     'Windows Server administration',
   ],
